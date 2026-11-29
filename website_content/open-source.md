@@ -26,13 +26,13 @@ Subtitle: I've made <span class="populate-commit-count"></span> commits. That's 
 
 This site is one of my most heartfelt works of art. I've passionately [optimized its design](/design) while [obsessively testing](/design#deployment-pipeline) --- for example, 100\% TypeScript branch coverage, 100\% Python line coverage, and hundreds of [visual regression tests](/design#visual-regression-testing).
 
-I open source my website infrastructure and article edit histories at [`alexander-turner/TurnTrout.com`](https://github.com/alexander-turner/TurnTrout.com). I license the repository under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), which means you can share and adapt the site as long as you provide attribution and distribute any derivative works under the same license.
+I open source my website infrastructure and article edit histories at [`AlexanderMattTurner/TurnTrout.com`](https://github.com/AlexanderMattTurner/TurnTrout.com). I license the repository under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), which means you can share and adapt the site as long as you provide attribution and distribute any derivative works under the same license.
 
 You can locally serve the site by running:
 
 ```bash
 SITE_DIR=/tmp/TurnTrout.com
-git clone https://github.com/alexander-turner/TurnTrout.com.git "$SITE_DIR" --depth 1
+git clone https://github.com/AlexanderMattTurner/TurnTrout.com.git "$SITE_DIR" --depth 1
 cd "$SITE_DIR"
 yes | pnpm install --frozen-lockfile
 pnpm dev

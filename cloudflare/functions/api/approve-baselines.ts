@@ -18,7 +18,7 @@ interface Env {
   GH_DISPATCH_PAT: string
 }
 
-const REPO = "alexander-turner/TurnTrout.com"
+const REPO = "AlexanderMattTurner/TurnTrout.com"
 
 interface FunctionContext<E> {
   request: Request

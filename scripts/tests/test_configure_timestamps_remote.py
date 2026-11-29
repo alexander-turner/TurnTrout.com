@@ -25,10 +25,10 @@ SCRIPT = (
     / "configure_timestamps_remote.sh"
 )
 
-TOKEN_URL = "https://x-access-token:ghs_FAKETOKEN@github.com/alexander-turner/.timestamps.git"
-CLEAN_URL = "https://github.com/alexander-turner/.timestamps.git"
+TOKEN_URL = "https://x-access-token:ghs_FAKETOKEN@github.com/AlexanderMattTurner/.timestamps.git"
+CLEAN_URL = "https://github.com/AlexanderMattTurner/.timestamps.git"
 PROXY_URL = (
-    "http://local_proxy@127.0.0.1:41729/git/alexander-turner/.timestamps"
+    "http://local_proxy@127.0.0.1:41729/git/AlexanderMattTurner/.timestamps"
 )
 
 
@@ -108,7 +108,7 @@ class TestLocalBindMount:
         assert _sslverify(ts) is None
 
     def test_leaves_user_remote_untouched(self, tmp_path: Path) -> None:
-        ssh_url = "git@github.com:alexander-turner/.timestamps.git"
+        ssh_url = "git@github.com:AlexanderMattTurner/.timestamps.git"
         ts = _make_ts_repo(tmp_path, ssh_url)
         _run(ts, "false", "ghs_FAKETOKEN")
         assert _remote(ts) == ssh_url

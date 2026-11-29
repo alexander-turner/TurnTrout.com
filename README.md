@@ -1,4 +1,4 @@
-[![Node tests](https://github.com/alexander-turner/TurnTrout.com/actions/workflows/node.js.yml/badge.svg)](https://github.com/alexander-turner/TurnTrout.com/actions/workflows/node.js.yml) [![Python tests](https://github.com/alexander-turner/TurnTrout.com/actions/workflows/python-tests.yaml/badge.svg)](https://github.com/alexander-turner/TurnTrout.com/actions/workflows/python-tests.yaml)[^python] [![Python linting](https://github.com/alexander-turner/TurnTrout.com/actions/workflows/python-lint.yaml/badge.svg)](https://github.com/alexander-turner/TurnTrout.com/actions/workflows/python-lint.yaml) [![DeepSource](https://app.deepsource.com/gh/alexander-turner/TurnTrout.com.svg/?label=active+issues&show_trend=true&token=Uwx9Q68JFvapkwk26AqQzswN)](https://app.deepsource.com/gh/alexander-turner/TurnTrout.com/)
+[![Node tests](https://github.com/AlexanderMattTurner/TurnTrout.com/actions/workflows/node.js.yml/badge.svg)](https://github.com/AlexanderMattTurner/TurnTrout.com/actions/workflows/node.js.yml) [![Python tests](https://github.com/AlexanderMattTurner/TurnTrout.com/actions/workflows/python-tests.yaml/badge.svg)](https://github.com/AlexanderMattTurner/TurnTrout.com/actions/workflows/python-tests.yaml)[^python] [![Python linting](https://github.com/AlexanderMattTurner/TurnTrout.com/actions/workflows/python-lint.yaml/badge.svg)](https://github.com/AlexanderMattTurner/TurnTrout.com/actions/workflows/python-lint.yaml) [![DeepSource](https://app.deepsource.com/gh/AlexanderMattTurner/TurnTrout.com.svg/?label=active+issues&show_trend=true&token=Uwx9Q68JFvapkwk26AqQzswN)](https://app.deepsource.com/gh/AlexanderMattTurner/TurnTrout.com/)
 
 100% Python line coverage and 100% TypeScript branch coverage.
 
@@ -6,7 +6,7 @@
 
 ```shell
 SITE_DIR=/tmp/TurnTrout.com
-git clone https://github.com/alexander-turner/TurnTrout.com.git "$SITE_DIR" --depth 1
+git clone https://github.com/AlexanderMattTurner/TurnTrout.com.git "$SITE_DIR" --depth 1
 cd "$SITE_DIR"
 pnpm install --frozen-lockfile
 pnpm dev
@@ -17,7 +17,7 @@ pnpm dev
 To [verify that one of my commits was produced at a given date](https://turntrout.com/design#finishing-touches), you need to check out another repository:
 
 ```shell
-git clone https://github.com/alexander-turner/.timestamps
+git clone https://github.com/AlexanderMattTurner/.timestamps
 cd .timestamps
 ots --no-bitcoin verify "files/$full_commit_hash.txt.ots"
 ```

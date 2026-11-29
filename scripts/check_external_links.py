@@ -25,7 +25,7 @@ SITE_URL = "http://localhost:8080"
 # Crawl localhost, but only fetch external URLs on the hosts we control.
 CHECKED_URLS = (
     r"!^(http://localhost:8080|https://assets\.turntrout\.com"
-    r"|https://github\.com/alexander-turner/TurnTrout\.com)"
+    r"|https://github\.com/AlexanderMattTurner/TurnTrout\.com)"
 )
 
 COMMON_ARGS: tuple[str, ...] = (

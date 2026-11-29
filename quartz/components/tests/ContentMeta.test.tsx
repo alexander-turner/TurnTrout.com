@@ -35,7 +35,7 @@ import { type QuartzComponentProps } from "../types"
 
 const LINKPOST_URL = "https://example.com"
 const GITHUB_URL_STEM =
-  "https://github.com/alexander-turner/TurnTrout.com/blob/main/website_content/"
+  "https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main/website_content/"
 const TEST_PATH = "folder/test-file.md"
 const SEQUENCE_TITLE = "My Sequence"
 const SEQUENCE_LINK = "/sequence-page"

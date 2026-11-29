@@ -351,11 +351,11 @@ if [ ! -d "$PROJECT_DIR/.timestamps/.git" ]; then
   # Bake the session token into the clone only in a web sandbox; locally,
   # clone clean and let the user's credential helper provide auth.
   if [ "$is_web_sandbox" = true ] && [ -n "${GH_TOKEN:-}" ]; then
-    git clone --quiet "https://x-access-token:${GH_TOKEN}@github.com/alexander-turner/.timestamps.git" \
+    git clone --quiet "https://x-access-token:${GH_TOKEN}@github.com/AlexanderMattTurner/.timestamps.git" \
       "$PROJECT_DIR/.timestamps" ||
       warn "Failed to clone .timestamps repo"
   else
-    git clone --quiet https://github.com/alexander-turner/.timestamps "$PROJECT_DIR/.timestamps" ||
+    git clone --quiet https://github.com/AlexanderMattTurner/.timestamps "$PROJECT_DIR/.timestamps" ||
       warn "Failed to clone .timestamps repo"
   fi
 fi
