@@ -25,7 +25,7 @@ When I decided to design my own website, I had no experience with web developmen
   <img slot="first" src="https://assets.turntrout.com/static/images/original_site.avif" alt="A basic rendition of the article 'Think carefully before calling RL policies 'agents'. The website looks bare and amateurish."/>
   <img slot="second" src="https://assets.turntrout.com/static/images/new_site.avif" alt="A pleasing rendition of the article 'Think carefully before calling RL policies 'agents'."/>
 </img-comparison-slider>
-<figcaption>Drag to compare: my third commit (<a href="https://github.com/alexander-turner/TurnTrout.com/commit/6e687609a4b8f4bb14d1812c8fca5d833904729e"><code>6e687609</code></a>, April 2024) vs. commit <a href="https://github.com/alexander-turner/TurnTrout.com/commit/2531d4359a0fa1576a7be2cba729892dd190f0a3"><code>2531d435</code></a> (March 2026).</figcaption>
+<figcaption>Drag to compare: my third commit (<a href="https://github.com/AlexanderMattTurner/TurnTrout.com/commit/6e687609a4b8f4bb14d1812c8fca5d833904729e"><code>6e687609</code></a>, April 2024) vs. commit <a href="https://github.com/AlexanderMattTurner/TurnTrout.com/commit/2531d4359a0fa1576a7be2cba729892dd190f0a3"><code>2531d435</code></a> (March 2026).</figcaption>
 </figure>
 
 > [!warning] My stance on AI-written content
@@ -103,7 +103,7 @@ That took a few months.
 
 My CDN brings me comfort - about 3% of my older image links had already died on LessWrong (e.g. `imgur` links expired). I think LessWrong now hosts assets on their own CDN. However, I do not want my site's content to be tied to their engineering and organizational decisions. I want my content to be timeless.
 
-I wrote [a script](https://github.com/alexander-turner/TurnTrout.com/blob/main/scripts/r2_upload.py) which uploads and backs up relevant media files. Before pushing new assets to my `main` branch, the script:
+I wrote [a script](https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main/scripts/r2_upload.py) which uploads and backs up relevant media files. Before pushing new assets to my `main` branch, the script:
 
 1. Uploads the assets to my CDN (`assets.turntrout.com`);
 2. Copies the assets to my local mirror of the CDN content;
@@ -339,7 +339,7 @@ Browsers provide [native scroll restoration](https://developer.mozilla.org/en-US
 
 ### Solution: Preempt the page paint
 
-Subtitle: Implemented by [`instantScrollRestoration.js`](https://github.com/alexander-turner/TurnTrout.com/blob/main/quartz/static/scripts/instantScrollRestoration.js).
+Subtitle: Implemented by [`instantScrollRestoration.js`](https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main/quartz/static/scripts/instantScrollRestoration.js).
 
 To avoid disorienting the reader, I need to move _fast_ -- before the browser has painted the page even a single time!
 
@@ -637,7 +637,7 @@ A fixed margin doesn't actually _look_ fixed. Letters carry different amounts of
 
 ### I only include recognizable favicons
 
-I [originally](https://github.com/alexander-turner/TurnTrout.com/blob/608b39512cf0e27e25ad48d0e14a38804a2aff18/website_content/design.md#inline-favicons) displayed favicons for _every_ external link. Since most people don't recognize the icons of most sites, these icons become clutter.
+I [originally](https://github.com/AlexanderMattTurner/TurnTrout.com/blob/608b39512cf0e27e25ad48d0e14a38804a2aff18/website_content/design.md#inline-favicons) displayed favicons for _every_ external link. Since most people don't recognize the icons of most sites, these icons become clutter.
 
 Instead, I filter favicons as follows:
 
@@ -1052,7 +1052,7 @@ Over time, [links decay and rot](https://en.wikipedia.org/wiki/Link_rot), eventu
 
 - Internal links to `turntrout.com`,
 - Links to assets on my Cloudflare CDN, and
-- Links to [the Github repository for the website.](https://github.com/alexander-turner/TurnTrout.com)
+- Links to [the Github repository for the website.](https://github.com/AlexanderMattTurner/TurnTrout.com)
 
 I use [`linkchecker`](https://linkchecker.github.io/) to validate these links.
 
@@ -1181,7 +1181,7 @@ Updating page metadata
 : The workflow also refreshes the latest year in my GitHub copyright notice. While this upkeep is minor, it’s relaxing. Suppose I don’t update the site in 2026. Since I’m not pushing any commits, the `pre-push` hook doesn’t update the copyright notice. The year range would thus remain “2024–2025”, accurately reflecting the lack of site maintenance. However, suppose I then update the site in 2027. The range would then update to “2024–2027.”
 
 Python dependency management
-: I use [`uv`](https://github.com/astral-sh/uv) to manage Python dependencies. Packages are declared in [`pyproject.toml`](https://github.com/alexander-turner/TurnTrout.com/blob/main/pyproject.toml) and pinned in [`uv.lock`](https://github.com/alexander-turner/TurnTrout.com/blob/main/uv.lock) for reproducible builds.
+: I use [`uv`](https://github.com/astral-sh/uv) to manage Python dependencies. Packages are declared in [`pyproject.toml`](https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main/pyproject.toml) and pinned in [`uv.lock`](https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main/uv.lock) for reproducible builds.
 
 Cryptographic timestamping
 
@@ -1190,14 +1190,14 @@ Cryptographic timestamping
 : To verify that a commit `ABC012` was indeed committed by a given date, run:
 
   ```shell
-  git clone https://github.com/alexander-turner/.timestamps
+  git clone https://github.com/AlexanderMattTurner/.timestamps
   cd .timestamps
   ots --no-bitcoin verify "files/ABC012.txt.ots"
   ```
 
 # GitHub Actions
 
-When I `push` commits to [the `main` branch on GitHub](https://github.com/alexander-turner/TurnTrout.com), an Action generates the webpages. Before these pages are sent off to Cloudflare, they must pass yet another gauntlet of tests:
+When I `push` commits to [the `main` branch on GitHub](https://github.com/AlexanderMattTurner/TurnTrout.com), an Action generates the webpages. Before these pages are sent off to Cloudflare, they must pass yet another gauntlet of tests:
 
 Site functionality
 
@@ -1219,10 +1219,10 @@ Action SHA pinning
 Several GitHub workflows run on schedules or in response to external events. Much of this automation infrastructure comes from my [Claude Code automation template repo](/open-source#claude-code-automation-template).
 
 Monthly newsletter
-: A [workflow](https://github.com/alexander-turner/TurnTrout.com/blob/main/.github/workflows/monthly-newsletter.yml) collects commits since the last newsletter, feeds them to the Claude API with a [prompt template](https://github.com/alexander-turner/TurnTrout.com/blob/main/.github/prompts/newsletter-prompt.md), and emails me the draft via [Resend](https://resend.com/).
+: A [workflow](https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main/.github/workflows/monthly-newsletter.yml) collects commits since the last newsletter, feeds them to the Claude API with a [prompt template](https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main/.github/prompts/newsletter-prompt.md), and emails me the draft via [Resend](https://resend.com/).
 
 Template sync
-: A [daily workflow](https://github.com/alexander-turner/TurnTrout.com/blob/main/.github/workflows/template-sync.yaml) diffs local automation files against the [template repo](https://github.com/AlexanderMattTurner/claude-automation-template), copies new files, and opens a PR.
+: A [daily workflow](https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main/.github/workflows/template-sync.yaml) diffs local automation files against the [template repo](https://github.com/AlexanderMattTurner/claude-automation-template), copies new files, and opens a PR.
 
 > [!thanks]
-> [Boyd Kane](https://github.com/beyarkay) made [a pull request](https://github.com/alexander-turner/TurnTrout.com/pull/1404) to wrap long lines in `pre` blocks.
+> [Boyd Kane](https://github.com/beyarkay) made [a pull request](https://github.com/AlexanderMattTurner/TurnTrout.com/pull/1404) to wrap long lines in `pre` blocks.

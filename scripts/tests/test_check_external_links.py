@@ -61,7 +61,7 @@ def run_checker(monkeypatch, tmp_path):
     return run
 
 
-GH = "https://github.com/alexander-turner/TurnTrout.com/blob/main"
+GH = "https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main"
 OK = (0, csv_report([(f"{GH}/a.md", "200 OK", True)]))
 
 

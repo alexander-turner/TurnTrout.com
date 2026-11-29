@@ -117,7 +117,7 @@ def html_linkchecker_result(test_server_and_files) -> object:
         [
             "linkchecker",
             local_server,
-            f"--ignore-url=!^({local_server}|https://assets\\.turntrout\\.com|https://github\\.com/alexander-turner/TurnTrout\\.com)",
+            f"--ignore-url=!^({local_server}|https://assets\\.turntrout\\.com|https://github\\.com/AlexanderMattTurner/TurnTrout\\.com)",
             "--check-extern",
             "--threads",
             "30",

@@ -132,7 +132,7 @@ Code block in a `<dl>`
 : To verify that a commit `ABC012` was indeed committed by a given date, run:
 
   ```shell
-  git clone https://github.com/alexander-turner/.timestamps
+  git clone https://github.com/AlexanderMattTurner/.timestamps
   cd .timestamps
   ots --no-bitcoin verify "files/ABC012.txt.ots"
   ```

@@ -16,7 +16,7 @@ date_updated: 2026-10-31
 original_url: https://www.lesswrong.com/posts/Nq2BtFidsnhfLuNAx/announcing-turntrout-com-my-new-digital-home
 ---
 
-For months, I have built a new home for my online content: [`www.turntrout.com`](/). I brooked no compromises. Over [2,220 commits later](https://github.com/alexander-turner/TurnTrout.com/commits/main/),[^commits] I'm ready to publicize.
+For months, I have built a new home for my online content: [`www.turntrout.com`](/). I brooked no compromises. Over [2,220 commits later](https://github.com/AlexanderMattTurner/TurnTrout.com/commits/main/),[^commits] I'm ready to publicize.
 
 [^commits]: I counted my commits by running
 
@@ -113,7 +113,7 @@ I think that I am more careful - and that I have been for a while.
 
 ## Post edits are public and cryptographically timestamped
 
-Each post states when it was published and when it was last updated. The updated link points to the file on [my GitHub repo](https://github.com/alexander-turner/TurnTrout.com) where the edit history can be inspected.
+Each post states when it was published and when it was last updated. The updated link points to the file on [my GitHub repo](https://github.com/AlexanderMattTurner/TurnTrout.com) where the edit history can be inspected.
 
 <figure style="max-width: min(90%, 370px); margin-left: auto; margin-right: auto;">
 <div id="populate-metadata-admonition"></div>

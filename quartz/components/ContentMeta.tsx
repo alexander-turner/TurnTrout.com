@@ -68,7 +68,8 @@ export function renderLastUpdated(
     return null
   }
 
-  const githubStem = "https://github.com/alexander-turner/TurnTrout.com/blob/main/website_content/"
+  const githubStem =
+    "https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main/website_content/"
   const githubUrl = `${githubStem}${fileData.relativePath}`
   const githubLink = (
     <a href={githubUrl} className="external" target="_blank" rel="noopener noreferrer">

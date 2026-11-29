@@ -27,7 +27,7 @@ is_web_sandbox="${2:?is_web_sandbox (true|false) required}"
 [ -d "$ts_repo/.git" ] || exit 0
 
 token_marker="x-access-token"
-clean_url="https://github.com/alexander-turner/.timestamps.git"
+clean_url="https://github.com/AlexanderMattTurner/.timestamps.git"
 remote_url="$(git -C "$ts_repo" remote get-url origin 2>/dev/null || true)"
 
 if [ "$is_web_sandbox" = true ]; then
@@ -39,7 +39,7 @@ if [ "$is_web_sandbox" = true ]; then
 		[[ "$remote_url" != *"$token_marker"* ]] &&
 		[[ "$remote_url" != *"local_proxy@"* ]]; then
 		git -C "$ts_repo" remote set-url origin \
-			"https://${token_marker}:${GH_TOKEN}@github.com/alexander-turner/.timestamps.git"
+			"https://${token_marker}:${GH_TOKEN}@github.com/AlexanderMattTurner/.timestamps.git"
 		git -C "$ts_repo" config http.sslVerify false
 	fi
 	exit 0

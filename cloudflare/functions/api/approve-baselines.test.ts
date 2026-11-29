@@ -9,7 +9,7 @@ interface Env {
 const ENV: Env = { GH_DISPATCH_PAT: "ghp_test" }
 const VISUAL_PATH = ".github/workflows/visual-testing.yaml"
 const MAIN_SHA = "a".repeat(40)
-const REPO = "alexander-turner/TurnTrout.com"
+const REPO = "AlexanderMattTurner/TurnTrout.com"
 const RUNS = (id: string) => `https://api.github.com/repos/${REPO}/actions/runs/${id}`
 const PULLS = (n: string) => `https://api.github.com/repos/${REPO}/pulls/${n}`
 const REF = `https://api.github.com/repos/${REPO}/git/ref/heads/main`

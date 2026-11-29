@@ -19,7 +19,7 @@ date_updated: 2026-10-12
 
 # Background
 
-I began working on visual regression testing [on June 4th, 2024](https://github.com/alexander-turner/TurnTrout.com/commit/450764dede34619d6d0c9fb82be80fb2be4fd388). On August 5th, 2025 - the day before my 31st birthday - I accepted all of a build's screenshots for the first time. Thus ended 428 days of sporadic toil.
+I began working on visual regression testing [on June 4th, 2024](https://github.com/AlexanderMattTurner/TurnTrout.com/commit/450764dede34619d6d0c9fb82be80fb2be4fd388). On August 5th, 2025 - the day before my 31st birthday - I accepted all of a build's screenshots for the first time. Thus ended 428 days of sporadic toil.
 
 I've had the tests practically finalized for a while. Problem was, they were <span class="corrupted">flaky</span>. I tried reading Playwright documentation, tutorials, and [best-practice](https://playwright.dev/docs/best-practices) guides. I long conversed with AIs. I even offered to pay \$400 so that a professional would help me tidy up. The response was -- and I _quote_ -- "this is 100% a trap lol... I've debugged playwright before and it's not worth \$400." 💀
 
@@ -88,7 +88,7 @@ I use Playwright's native `toMatchSnapshot` against baselines stored in Cloudfla
 1. _Targeted_ screenshots only track a specific part of the site, like [the different fonts](/test-page#formatting). They don't include e.g. the sidebars next to the fonts.
 2. _Stable_ screenshots only change when the styling in question changes. For example, I often dealt with issues where a video's loading bar would display differently in different screenshots due to slight timing differences - that is not stable. If the video didn't appear at all, however, I would want the screenshot to reflect that.
 
-It took me a long time to achieve these goals. Practically, I recommend directly using my [`visual_utils.ts`](https://github.com/alexander-turner/TurnTrout.com/blob/main/quartz/components/tests/visual_utils.ts). Here are screenshot lessons I learned:
+It took me a long time to achieve these goals. Practically, I recommend directly using my [`visual_utils.ts`](https://github.com/AlexanderMattTurner/TurnTrout.com/blob/main/quartz/components/tests/visual_utils.ts). Here are screenshot lessons I learned:
 
 Use Playwright's native snapshot APIs with baselines kept out of git
 : I take screenshots into a buffer and call [`expect.soft(buffer).toMatchSnapshot(name)`](https://playwright.dev/docs/test-snapshots). Baselines live in Cloudflare R2 (`r2:turntrout/visual-baselines/`) — `tests/visual-baselines/` is gitignored so the repo stays slim. CI downloads the current set into the local directory before running tests via `rclone copy`. Using `expect.soft` lets every shot in a test report a diff in the HTML report instead of halting at the first mismatch. A `visual-approved` PR label triggers a workflow that re-runs with `--update-snapshots=all`, uploads the regenerated PNGs back to R2, then pushes an empty commit so visual-testing reruns against the new baselines.
