@@ -82,7 +82,7 @@ This guide is long. Don't try to complete it all at once. My website has long-la
    | **Tier**               | **Time for tier** | **Anticipated cost of tier** | **Protection level**                    |
    | -----------------: | :--------: | :----------: | :--------------------------------- |
    | Quick start    | 50 minutes     | $0       | Online accounts secured against most hacking. Limited private communication ability.  |
-   | Privacy basics | 90 minutes upfront + 45 minutes for YubiKey setup when it arrives    | \$110 + $13/month        | Significant privacy against mass surveillance. Govt. has a harder time seeing who you talk to and can't easily monitor what you say on the Signal app. |
+   | Privacy basics | 90 minutes upfront + 45 minutes for YubiKey setup when it arrives    | \$110 + $19/month        | Significant privacy against mass surveillance. Govt. has a harder time seeing who you talk to and can't easily monitor what you say on the Signal app. |
    | End-to-end encrypt your data  | At least 4.5 hours  | \$14/month    |   Mass surveillance unlikely to capture your important data or communications.   |
 
 ![[https://assets.turntrout.com/static/images/posts/privacy-20251023213135.avif|A World War II-era propaganda poster with the text "UNITED WE WIN." A black man and a white man work together on machinery in the foreground, with an American flag behind them.]]{.float-right}
@@ -249,7 +249,7 @@ Subtitle: Time: 5 minutes.
 
 ## A VPN stops your internet service provider (ISP) from spying on you
 
-Subtitle: Cost: €5/mo. Time: 15 minutes.
+Subtitle: Cost: About \$6/month. Time: 15 minutes.
 
 ### ISPs are creepy
 
@@ -271,7 +271,7 @@ US government spy agencies have [broad surveillance powers](https://www.aclu.org
 
 The metadata alone reveal a detailed picture of your online life. A VPN prevents your ISP from seeing this information, since all your traffic is encrypted before it reaches the ISP.
 
-I recommend [Mullvad VPN](https://mullvad.net/) (€5/month). It's one of the few VPNs whose tunnels are [quantum-safe](https://mullvad.net/en/blog/quantum-resistant-tunnels-are-now-the-default-on-desktop), so traffic recorded today stays private later (["harvest now, decrypt later"](#end-to-end-encryption-for-your-data-in-4-hours)). You don't even give it an email: you get an account number and can pay in cash.
+I recommend [Mullvad VPN](https://mullvad.net/) (about \$6/month). It's one of the few VPNs whose tunnels are [quantum-safe](https://mullvad.net/en/blog/quantum-resistant-tunnels-are-now-the-default-on-desktop), so traffic recorded today stays private later (["harvest now, decrypt later"](#end-to-end-encryption-for-your-data-in-4-hours)). You don't even give it an email: you get an account number and can pay in cash.
 
 > [!info] The ISP won't see which sites you browse, but Mullvad will
 > To connect to the internet, *some* server needs to figure out where your internet traffic should go. When you don't use a VPN, your ISP handles that. When you do use a VPN, the VPN provider does instead. Therefore, Mullvad can see what sites you visit.
