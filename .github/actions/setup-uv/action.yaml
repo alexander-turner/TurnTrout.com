@@ -1,0 +1,30 @@
+name: "Set up uv"
+description: >-
+  Installs uv via astral-sh/setup-uv, retrying once on a transient network
+  failure. setup-uv fetches its version manifest from raw.githubusercontent.com
+  in a single attempt with no retry, even for a pinned version, so a dropped
+  connection there would otherwise fail the whole job. A persistent failure
+  still fails after the retry.
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up uv (attempt 1)
+      id: setup-uv-1
+      continue-on-error: true
+      uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+      with:
+        enable-cache: true
+        cache-dependency-glob: "uv.lock"
+
+    - name: Wait before retrying uv setup
+      if: steps.setup-uv-1.outcome == 'failure'
+      shell: bash
+      run: sleep 10
+
+    - name: Set up uv (retry)
+      if: steps.setup-uv-1.outcome == 'failure'
+      uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+      with:
+        enable-cache: true
+        cache-dependency-glob: "uv.lock"
