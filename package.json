@@ -88,8 +88,8 @@
     "chalk": "5.6.2",
     "chokidar": "5.0.0",
     "clean-css": "5.3.3",
-    "d3-color": "3.1.0",
-    "d3-interpolate": "^3.0.1",
+    "d3-color": "3.1.1",
+    "d3-interpolate": "^3.0.2",
     "diff": "9.0.0",
     "esbuild-sass-plugin": "3.7.0",
     "escape-string-regexp": "^5.0.0",
@@ -156,7 +156,7 @@
     "winston": "3.19.0",
     "winston-daily-rotate-file": "5.0.0",
     "winston-transport": "^4.9.0",
-    "ws": "8.22.1",
+    "ws": "8.23.1",
     "yargs": "18.0.0"
   },
   "optionalDependencies": {
@@ -187,7 +187,7 @@
   },
   "devDependencies": {
     "0x": "6.0.0",
-    "@babel/core": "7.29.7",
+    "@babel/core": "7.29.16",
     "@babel/preset-env": "7.29.5",
     "@babel/preset-react": "7.28.5",
     "@babel/preset-typescript": "7.28.5",
@@ -220,7 +220,7 @@
     "@types/ws": "8.18.1",
     "@types/yargs": "17.0.35",
     "babel-jest": "30.4.1",
-    "baseline-browser-mapping": "^2.11.34",
+    "baseline-browser-mapping": "^2.11.41",
     "cheerio": "1.2.0",
     "critical": "8.0.0",
     "domhandler": "6.0.1",
@@ -233,8 +233,8 @@
     "eslint-plugin-playwright": "2.10.2",
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-regexp": "^3.1.0",
-    "fast-check": "^4.8.0",
+    "eslint-plugin-regexp": "^3.3.3",
+    "fast-check": "^4.11.0",
     "fs-extra": "11.3.5",
     "globals": "17.6.0",
     "hast-util-heading-rank": "3.0.0",
@@ -252,7 +252,7 @@
     "playwright": "1.60.0",
     "preact": "10.29.2",
     "prettier": "3.8.3",
-    "puppeteer": "25.0.2",
+    "puppeteer": "25.19.0",
     "rehype-parse": "9.0.1",
     "rehype-stringify": "10.0.1",
     "remark-definition-list": "2.0.0",
@@ -270,7 +270,7 @@
     "typescript-eslint": "8.59.3",
     "unist-util-visit": "5.1.0",
     "unist-util-visit-parents": "6.0.2",
-    "vnu-jar": "^26.7.16",
+    "vnu-jar": "^26.11.28",
     "workerpool": "10.0.2"
   }
 }

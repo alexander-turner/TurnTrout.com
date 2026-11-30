@@ -32,9 +32,12 @@ set -uo pipefail
 GITHUB_ENV="${GITHUB_ENV:-/dev/null}"
 REPORT_PATH="${REPORT_PATH:-/tmp/security-report.md}"
 
-# Append a section heading + `gh api` result to the report. Passes $REPO into
-# jq via `--arg repo` (not string interpolation) to keep jq parsing safe even
-# if the repo name later contains special characters.
+# `gh api --jq` takes no `--arg`, so bind $repo by prefixing each expression
+# with $REPO as a jq-encoded string literal. Encoding via `jq -n --arg` keeps
+# jq parsing safe even if the repo name contains special characters.
+REPO_JQ_BINDING="$(jq -n --arg repo "$REPO" '$repo') as \$repo | "
+
+# Append a section heading + `gh api` result to the report.
 # echo-fallback-ok: this is a best-effort, per-section aggregator — one alert
 # source failing must not abort the whole report. The fallback text names the
 # failure explicitly ("could not fetch ... check repo permissions") rather than
@@ -48,7 +51,7 @@ gh_api_section() {
     echo "$heading"
   } >>"$REPORT_PATH"
   # echo-fallback-ok: best-effort aggregator, see the function-level comment above.
-  gh api "$endpoint" --arg repo "$REPO" --jq "$jq_expr" \
+  gh api "$endpoint" --jq "${REPO_JQ_BINDING}${jq_expr}" \
     >>"$REPORT_PATH" 2>&1 || echo "$fallback" >>"$REPORT_PATH"
 }
 
@@ -56,8 +59,7 @@ echo "## Dependabot Alerts" >"$REPORT_PATH"
 dependabot_tmp=$(mktemp)
 # echo-fallback-ok: same best-effort-section reasoning as gh_api_section above.
 if gh api "repos/${REPO}/dependabot/alerts?state=open&per_page=100" \
-  --arg repo "$REPO" \
-  --jq '.[] | "\(.dependency.scope // "unclassified")\t- **\(.security_advisory.severity | ascii_upcase)**: [\(.security_advisory.summary)](https://github.com/\($repo)/security/dependabot/\(.number)) in `\(.dependency.package.name)` (\(.dependency.package.ecosystem))"' \
+  --jq "${REPO_JQ_BINDING}"'.[] | "\(.dependency.scope // "unclassified")\t- **\(.security_advisory.severity | ascii_upcase)**: [\(.security_advisory.summary)](https://github.com/\($repo)/security/dependabot/\(.number)) in `\(.dependency.package.name)` (\(.dependency.package.ecosystem))"' \
   >"$dependabot_tmp" 2>&1; then
   {
     echo ""
