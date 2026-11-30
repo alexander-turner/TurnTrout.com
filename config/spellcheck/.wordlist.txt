@@ -2649,6 +2649,7 @@ RFLO
 rfloor
 RGB
 RGDP
+Ri
 Ridesharing
 Riedel
 Riemann-Stieltjes
@@ -3442,6 +3443,7 @@ Zvi
 θu
 θu_coffee
 θV_u_coffee
+θV
 λ
 λ_1
 λ_2
