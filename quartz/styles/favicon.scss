@@ -90,7 +90,10 @@
   display: inline;
   width: var(--favicon-size);
   height: var(--favicon-size);
-  margin: 0 auto -0.125em calc(var(--text-gap) - var(--left-inset) * var(--favicon-size));
+
+  // The right margin keeps trailing punctuation (".", ",", ")") off the icon's
+  // edge; it is inert at a line end and adds only a sliver before a space.
+  margin: 0 0.125em -0.125em calc(var(--text-gap) - var(--left-inset) * var(--favicon-size));
   vertical-align: var(--vertical-adjustment);
 
   // Don't pollute copied text with favicon
@@ -352,7 +355,6 @@ svg.favicon[data-domain="amazon_com"] {
 
 .favicon-demo-inline {
   vertical-align: unset;
-  margin-right: 0.125rem;
 
   &.full-color {
     --color-percentage: 100%;

@@ -88,6 +88,8 @@ const CONTEXTS: readonly ContextSpec[] = [
 // deliberately shallower than its bearing surplus, so the face lands a step
 // wider than the proportional ones — see the reasoning in favicon.scss.
 const BASE_MARGIN_EM = 0.0625
+const TRAILING_MARGIN_EM = 0.125
+const CODE_TRAILING_MARGIN_EM = 0.0625
 const CODE_FACE_NUDGE_EM = -0.0156
 /** `--font-size-code-scale`: inline code's size as a fraction of its prose. */
 const CODE_FACE_SCALE = 0.81
@@ -619,6 +621,52 @@ test.describe("favicon ink gap", () => {
 
     const violations = collectSweepViolations(byContext)
     expect(violations, violations.join("\n")).toEqual([])
+  })
+
+  // Trailing punctuation would otherwise sit flush on the icon's right edge, so
+  // the icon carries a right margin in em of the text it sits in. Inline code
+  // keeps its own, tighter value (its glyphs end in built-in side bearing).
+  test("trailing punctuation clears the icon in every context", async ({ page }) => {
+    await gotoPage(page, "http://localhost:8080/test-page")
+
+    const contexts: readonly { name: string; open: string; close: string; em: number }[] = [
+      { name: "paragraph", open: "<p>", close: "</p>", em: TRAILING_MARGIN_EM },
+      {
+        name: "caption",
+        open: "<figure><figcaption>",
+        close: "</figcaption></figure>",
+        em: TRAILING_MARGIN_EM,
+      },
+      { name: "subtitle", open: '<p class="subtitle">', close: "</p>", em: TRAILING_MARGIN_EM },
+      { name: "code", open: "<p><code>", close: "</code></p>", em: CODE_TRAILING_MARGIN_EM },
+    ]
+    const measured = await page.evaluate((specs) => {
+      const host = document.createElement("div")
+      const article = document.querySelector("article") ?? document.body
+      article.appendChild(host)
+      const results = specs.map((spec) => {
+        host.innerHTML = `${spec.open}<a href="#">repo<svg class="favicon" aria-hidden="true"></svg></a>.${spec.close}`
+        const favicon = host.querySelector("svg.favicon")
+        const period = favicon?.parentElement?.nextSibling
+        if (!favicon || !period) throw new Error(`fixture failed for ${spec.name}`)
+        const range = document.createRange()
+        range.selectNodeContents(period)
+        const style = getComputedStyle(favicon)
+        return {
+          name: spec.name,
+          marginEm: parseFloat(style.marginRight) / parseFloat(style.fontSize),
+          gapPx: range.getBoundingClientRect().left - favicon.getBoundingClientRect().right,
+          marginPx: parseFloat(style.marginRight),
+        }
+      })
+      host.remove()
+      return results
+    }, contexts)
+
+    for (const [spec, result] of contexts.map((c, i) => [c, measured[i]] as const)) {
+      expect(result.marginEm, spec.name).toBeCloseTo(spec.em, 3)
+      expect(result.gapPx, spec.name).toBeCloseTo(result.marginPx, 1)
+    }
   })
 
   // The payoff of em-denominating the box: one per-glyph nudge is correct at
