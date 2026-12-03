@@ -93,7 +93,7 @@
 
   // The right margin keeps trailing punctuation (".", ",", ")") off the icon's
   // edge; it is inert at a line end and adds only a sliver before a space.
-  margin: 0 0.125em -0.125em calc(var(--text-gap) - var(--left-inset) * var(--favicon-size));
+  margin: 0 0.0625em -0.125em calc(var(--text-gap) - var(--left-inset) * var(--favicon-size));
   vertical-align: var(--vertical-adjustment);
 
   // Don't pollute copied text with favicon
@@ -107,10 +107,9 @@
     --glyph-nudge: 0.125em;
   }
 
-  // A favicon appended after inline code sits inside the <code>; the right gap
-  // keeps a trailing ")" / "]" from cramping. Monospace advances end in
-  // built-in right side bearing, so the last code glyph already clears the
-  // icon: the negative nudge returns that surplus. FiraCode centers each glyph
+  // A favicon appended after inline code sits inside the <code>. Monospace
+  // advances end in built-in right side bearing, so the last code glyph already
+  // clears the icon: the negative nudge returns that surplus. FiraCode centers each glyph
   // in one fixed advance, so the surplus varies far more than in the
   // proportional serif: the two classes below return a half and a whole step to
   // the glyphs whose bearing falls short of the uniform correction (assigned
@@ -125,7 +124,6 @@
   // stops short of where the advance ends.
   code & {
     font-size: calc(1em / var(--font-size-code-scale));
-    margin-right: 0.0625em;
 
     --glyph-nudge: -0.0156em;
 
